@@ -9,8 +9,6 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.int
-import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.serializer
@@ -99,11 +97,11 @@ public class GawaRouter(
         } catch (e: Exception) {
             return null
         }
-        if (env["gawa"].number()?.intOrNull != PROTOCOL) return null
+        if (env["gawa"].jsonInt() != PROTOCOL) return null
         if (env["hello"].let { it is JsonPrimitive && !it.isString && it.content == "true" }) {
             return Incoming.Hello
         }
-        if (env["id"].number()?.intOrNull == null) return null
+        if (env["id"].jsonInt() == null) return null
         if ((env["method"] as? JsonPrimitive)?.isString != true) return null
         return Incoming.Request(env)
     }
@@ -111,7 +109,7 @@ public class GawaRouter(
     /** Handles a request envelope and returns the reply envelope. */
     public suspend fun handle(request: Incoming.Request): String {
         val env = request.body
-        val id = (env["id"] as JsonPrimitive).int
+        val id = env["id"].jsonInt()!!
         val method = (env["method"] as JsonPrimitive).content
         if (method == METHODS) {
             val listed = buildJsonObject {
@@ -163,9 +161,23 @@ public class GawaRouter(
             put("data", data)
         }.toString()
 
-    /** The element as a JSON number (not a numeric string), or null. */
-    private fun JsonElement?.number(): JsonPrimitive? =
-        (this as? JsonPrimitive)?.takeIf { !it.isString && it !is JsonNull }
+    /**
+     * A JSON number whose value is an integer in the signed 32-bit range.
+     * `1`, `1.0`, and `1e2` count. `intOrNull` only accepts a bare integer
+     * token, so `1.0` would be dropped. Numeric strings, booleans, and
+     * fractions do not count.
+     */
+    private fun JsonElement?.jsonInt(): Int? {
+        val prim = this as? JsonPrimitive ?: return null
+        if (prim.isString || prim is JsonNull) return null
+        prim.content.toIntOrNull()?.let { return it }
+        val value = prim.content.toDoubleOrNull() ?: return null
+        if (!value.isFinite()) return null
+        val asLong = value.toLong()
+        if (asLong.toDouble() != value) return null
+        if (asLong < Int.MIN_VALUE || asLong > Int.MAX_VALUE) return null
+        return asLong.toInt()
+    }
 
     private fun errorEnvelope(id: Int, code: String, message: String) = buildJsonObject {
         put("gawa", PROTOCOL)

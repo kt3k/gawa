@@ -3,6 +3,25 @@
 Short notes from maintenance passes. User-visible changes also go in
 `CHANGELOG.md` under `## Unreleased`. Newest first.
 
+## 2026-11-30
+
+Both routers ignored an integer JSON number written as `1.0` or `1e2`.
+iOS `as? Int` fails when `JSONSerialization` stored the value as a double,
+and Android `intOrNull` only accepts a bare integer token. SPEC.md section 4
+already required those spellings to be the integer. `jsonInt` on each router
+now uses the numeric value, still rejects fractions, numeric strings, and
+booleans, and still limits Android to a signed 32-bit integer.
+`protocol/cases.json` covers `gawa`/`id` of `1.0`, an `id` of `1e2`, and a
+hello whose `gawa` is `1.0`. `deno run -A scripts/health.ts` passed. The
+Android router was compiled with kotlinc 2.1.0 against
+kotlinx-serialization-json 1.7.3 and probed for those spellings, fractions,
+numeric strings, booleans, and the signed 32-bit bounds. The Gradle Android
+job and iOS were not run locally.
+
+Left open: Dependabot PR #11 (`gradle/actions` 4 to 6) is still a maintainer
+decision. v6 moves caching into a proprietary component. The backlog items
+that need a contact are unchanged.
+
 ## 2026-11-23
 
 The iOS router treated a JSON boolean as an integer, because

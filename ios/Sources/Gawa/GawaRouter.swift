@@ -136,13 +136,19 @@ public final class GawaRouter {
     // MARK: - JSON helpers
 
     /// A JSON integer. `JSONSerialization` boxes booleans as `NSNumber`, and
-    /// `as? Int` would read `true` as `1`.
+    /// `as? Int` would read `true` as `1`. The same cast fails when an
+    /// integral value was stored as a double (`1.0`, `1e2`), so that path
+    /// uses the numeric value after rejecting a fraction.
     private static func jsonInt(_ value: Any?) -> Int? {
         guard let number = value as? NSNumber else { return nil }
         if CFGetTypeID(number as CFTypeRef) == CFBooleanGetTypeID() { return nil }
+        if let exact = value as? Int { return exact }
         let double = number.doubleValue
         if !double.isFinite || double != double.rounded(.towardZero) { return nil }
-        return value as? Int
+        // `Int.max` is not exactly representable as `Double`. Stay below it
+        // so `Int(double)` cannot trap.
+        if double < Double(Int.min) || double >= Double(Int.max) { return nil }
+        return Int(double)
     }
 
     static func decode<P: Decodable>(_ type: P.Type, _ data: Data?) throws -> P {

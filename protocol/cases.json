@@ -86,6 +86,22 @@
       "reply": null
     },
     {
+      "name": "gawa 1.0 and id 1.0 are the integer 1",
+      "raw": "{\"gawa\":1.0,\"id\":1.0,\"method\":\"app.version\"}",
+      "reply": { "gawa": 1, "id": 1, "result": "1.0" }
+    },
+    {
+      "name": "id 1e2 is the integer 100",
+      "raw": "{\"gawa\":1,\"id\":1e2,\"method\":\"app.version\"}",
+      "reply": { "gawa": 1, "id": 100, "result": "1.0" }
+    },
+    {
+      "name": "hello with gawa 1.0",
+      "raw": "{\"gawa\":1.0,\"hello\":true}",
+      "reply": null,
+      "android": "hello"
+    },
+    {
       "name": "boolean gawa is ignored",
       "request": { "gawa": true, "id": 1, "method": "app.version" },
       "reply": null
