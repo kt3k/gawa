@@ -138,7 +138,7 @@ bridge.router.register("fail") { () async throws -> Void in
 }
 ```
 
-`handle(_:)` takes one request envelope, a JSON string, and returns the reply envelope, or `nil` when the message is not a gawa request (not JSON, `gawa` is not `1`, or `id` / `method` are missing). `GawaRouter.eventEnvelope(_:_:)` builds an event envelope.
+`handle(_:)` takes one request envelope, a JSON string, and returns the reply envelope, or `nil` when the message is not a gawa request (not JSON, `gawa` is not the number `1`, `id` is not an integer-valued number, or `method` is not a string). `1.0` and `1e2` are integers. A fraction such as `1.5` is not. `GawaRouter.eventEnvelope(_:_:)` builds an event envelope.
 
 Results:
 

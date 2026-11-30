@@ -173,7 +173,7 @@ bridge.router.register<Unit, Unit>("fail") { throw GawaError("nope", "it failed"
 `parse` returns:
 
 - `Incoming.Hello` when `gawa` is `1` and `hello` is JSON `true` (a string `"true"` does not count).
-- `Incoming.Request` when `gawa` is `1`, `id` is a JSON number (not a numeric string), and `method` is a string.
+- `Incoming.Request` when `gawa` is the number `1`, `id` is an integer-valued JSON number that fits in a signed 32-bit integer, and `method` is a string. `1.0` and `1e2` are those integers. A numeric string, a boolean, and a fraction such as `1.5` are not.
 - `null` for malformed JSON, another version, or anything else.
 
 `handle(body)` returns null when the message is not a request (including hello).

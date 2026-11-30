@@ -10,6 +10,7 @@ allow those releases to break. See `docs/harness/principles.md`.
 ### Fixed
 
 - The iOS router ignores a request whose `gawa` or `id` is a JSON boolean. `JSONSerialization` boxes `true` as a number, so `as? Int` read it as `1` and the router answered. Android already ignored those messages. A fractional `id`, such as `1.5`, is ignored by the same check. `protocol/cases.json` covers a boolean `gawa`, a boolean `id`, and a fractional `id`.
+- iOS and Android routers accept an integer-valued JSON number written as `1.0` or `1e2`. Both previously ignored those messages, because `as? Int` and `intOrNull` only accept a bare integer token. A fractional value such as `1.5` is still ignored. `protocol/cases.json` covers `gawa` and `id` written as `1.0`, an `id` of `1e2`, and a hello whose `gawa` is `1.0`.
 
 ## 0.1.1
 

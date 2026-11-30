@@ -82,7 +82,8 @@ reference page MUST accept the envelopes that section 5 produces.
 
 Messages are JSON texts. Every envelope carries `"gawa": 1`. A receiver MUST
 ignore a message that is not JSON, not an object, or whose `gawa` value is not
-the number `1`. A boolean `true` is not that number.
+the number `1`. A boolean `true` is not that number. The number `1` written as
+`1.0` or `1e0` is still `1`. A fractional value, such as `1.5`, is not.
 
 ### 4.1 Request (page to native)
 
@@ -93,10 +94,11 @@ the number `1`. A boolean `true` is not that number.
 - `id` MUST be a JSON number with no fractional part, unique among the page's
   in-flight requests. A numeric string, such as `"7"`, a boolean, such as
   `true`, and a fractional number, such as `1.5`, MUST NOT be treated as an
-  id. A message whose `id` is not such a number MUST be ignored by the router
-  (it produces no reply). The iOS and Android profiles accept integers that
-  fit in a signed 32-bit integer. The reference page allocates `1`, `2`, `3`,
-  and so on.
+  id. An integer value written with a zero fraction or an exponent, such as
+  `1.0` or `1e2`, MUST be treated as that integer. A message whose `id` is
+  not such a number MUST be ignored by the router (it produces no reply).
+  The iOS and Android profiles accept integers that fit in a signed 32-bit
+  integer. The reference page allocates `1`, `2`, `3`, and so on.
 - `method` MUST be a string. Dotted names (`kv.get`) are a convention, not a
   protocol rule.
 - `params` MAY be any JSON value. When the method takes no parameters the page
@@ -327,8 +329,8 @@ the task was cancelled, becomes `internal`.
 Given a string:
 
 1. If it is not a request ([section 4.1](#41-request-page-to-native)), including
-   hello, the wrong version, a non-integer `id`, a missing `method`, or
-   malformed JSON, return no reply.
+   hello, the wrong version, a non-integer `id` (`1.0` and `1e2` are
+   integers), a missing `method`, or malformed JSON, return no reply.
 2. Otherwise build the reply from [section 4.3](#43-reply-native-to-page).
 3. `params` omitted or JSON `null` both mean "no parameters". A typed
    parameter is then decoded from JSON `null`. A handler registered with no
@@ -598,7 +600,7 @@ else if id is a number and a call with that id is pending:
 
 ```text
 parse object
-if gawa is not 1 or id is not an integer number or method is not a string:
+if gawa is not the number 1 or id is not an integer value or method is not a string:
   return no reply
 if method is gawa.methods:
   reply result: registered names, in registration order
