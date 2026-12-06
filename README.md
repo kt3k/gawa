@@ -230,7 +230,7 @@ own client.
 
 1. Bump the version in `package.json`, `jsr.json`, and the default in
    `android/gawa/build.gradle.kts`.
-2. Run `web/build.sh` and commit `web/dist` (CI fails if it is stale).
+2. Run `deno task build` in `web/` (or `npm run build` at the root) and commit `web/dist` (CI fails if it is stale).
 3. Add a `## X.Y.Z` section to `CHANGELOG.md`. The heading has no date:
    `scripts/check-versions.ts` matches `## X.Y.Z` exactly.
 4. Merge that to `main` and wait until `web`, `ios`, `android`, and

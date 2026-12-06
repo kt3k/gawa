@@ -5,6 +5,9 @@
   "license": "MIT",
   "repository": "github:kt3k/gawa",
   "type": "module",
+  "scripts": {
+    "build": "deno task --config web/deno.json build"
+  },
   "exports": {
     ".": {
       "types": "./web/dist/mod.d.ts",

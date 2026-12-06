@@ -52,7 +52,7 @@ in the README and in `site/content/releasing.md`:
 2. Move `## Unreleased` notes into `## X.Y.Z`. The heading has no date.
    `scripts/check-versions.ts` matches `## X.Y.Z` exactly. Do not paste
    `git log`.
-3. Run `web/build.sh` and commit `web/dist` if it changed.
+3. Run `deno task build` in `web/` (or `npm run build` at the root) and commit `web/dist` if it changed.
 4. Merge to `main` and wait until `web`, `ios`, `android`, and `android-e2e`
    succeed on that commit.
 5. The maintainer cuts the release from `main`: Actions, workflow `release`,

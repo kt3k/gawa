@@ -74,7 +74,7 @@ await run("web fmt", [deno, "fmt", "--check"], `${root}/web`);
 await run("web lint", [deno, "lint"], `${root}/web`);
 await run("web check", [deno, "check", "mod.ts"], `${root}/web`);
 await run("web test", [deno, "test"], `${root}/web`);
-await run("web/dist drift", ["bash", "web/build.sh"]);
+await run("web/dist drift", [deno, "task", "build"], `${root}/web`);
 await run("web/dist diff", ["git", "diff", "--exit-code", "--", "web/dist"]);
 await run("versions", [deno, "run", "-A", "scripts/check-versions.ts"]);
 await run("workflow tokens", [

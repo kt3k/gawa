@@ -1,4 +1,10 @@
 {
+  "tasks": {
+    "build": {
+      "description": "Compile mod.ts to dist/mod.js and dist/mod.d.ts for npm. dist is committed, so the package installs from a git tag.",
+      "command": "rm -rf dist && deno run -A npm:typescript@5.6.3/tsc mod.ts --outDir dist --declaration --target es2020 --module es2020 --lib es2020,dom --strict --removeComments false"
+    }
+  },
   "imports": {
     "@std/assert": "jsr:@std/assert@^1"
   },

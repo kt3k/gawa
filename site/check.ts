@@ -352,7 +352,7 @@ try {
       "protocol/cases.json",
     ],
     "docs/releasing/": [
-      "web/build.sh",
+      "deno task build",
       "package.json",
       "jitpack.yml",
       "pages.yml",

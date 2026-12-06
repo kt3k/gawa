@@ -27,7 +27,7 @@ jobs:
       - run: deno test
         working-directory: web
       - name: web/dist is up to date with web/mod.ts
-        run: web/build.sh && git diff --exit-code -- web/dist
+        run: deno task --config web/deno.json build && git diff --exit-code -- web/dist
       - name: package.json and Android version match
         run: deno run -A scripts/check-versions.ts
       - name: JSR package dry run
