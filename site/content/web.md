@@ -159,4 +159,4 @@ A message is ignored when it is not JSON, not an object, or its `gawa` field is 
 
 ## Package
 
-`package.json` exports `"."` to `web/dist/mod.js` with types `web/dist/mod.d.ts`. `web/build.sh` compiles `web/mod.ts` with `tsc` (`--target es2020`). CI fails if `web/dist` is stale. See [Releasing](/docs/releasing/).
+`package.json` exports `"."` to `web/dist/mod.js` with types `web/dist/mod.d.ts`. The `build` task in `web/deno.json` (`npm run build` at the root) compiles `web/mod.ts` with `tsc` (`--target es2020`). CI fails if `web/dist` is stale. See [Releasing](/docs/releasing/).

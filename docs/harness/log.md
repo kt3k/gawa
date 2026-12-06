@@ -3,6 +3,16 @@
 Short notes from maintenance passes. User-visible changes also go in
 `CHANGELOG.md` under `## Unreleased`. Newest first.
 
+## 2026-12-06
+
+`web/build.sh` is gone. The npm build is now the `build` task in
+`web/deno.json` (`deno task build` in `web/`), with the same `tsc` flags, and
+the root `package.json` has `npm run build`, which runs that task. CI, the
+health script, the README, the harness docs, and the site point at the task.
+`examples/web/build.sh` is unchanged. Both `deno task build` and
+`npm run build` left `web/dist` byte-identical, and
+`deno run -A scripts/health.ts` passed.
+
 ## 2026-11-30
 
 Both routers ignored an integer JSON number written as `1.0` or `1e2`.
