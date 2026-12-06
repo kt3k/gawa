@@ -3,7 +3,10 @@
   "version": "0.1.2",
   "description": "A thin, typed bridge between a web page and the native iOS / Android app hosting it in a WebView",
   "license": "MIT",
-  "repository": "github:kt3k/gawa",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kt3k/gawa.git"
+  },
   "type": "module",
   "scripts": {
     "build": "deno task --config web/deno.json build"
@@ -14,6 +17,9 @@
       "default": "./web/dist/mod.js"
     }
   },
-  "files": ["web/dist", "web/mod.ts"],
+  "files": [
+    "web/dist",
+    "web/mod.ts"
+  ],
   "sideEffects": false
 }
