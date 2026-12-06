@@ -1,6 +1,6 @@
 # Releasing
 
-Deno, Swift Package Manager, and JitPack install from a git tag. npm can install from that tag too. The release publishes `jsr:@kt3k/gawa`, and `@kt3k/gawa` on the npm registry. Both publish with GitHub OIDC and no token: npm lists `release.yml` in this repository as the trusted publisher of `@kt3k/gawa`, so npm publish only works from that workflow file.
+Swift Package Manager and JitPack install from a git tag. npm and Deno install from their registries, and npm can also install from the tag. The release publishes `jsr:@kt3k/gawa`, and `@kt3k/gawa` on the npm registry. Both publish with GitHub OIDC and no token: npm lists `release.yml` in this repository as the trusted publisher of `@kt3k/gawa`, so npm publish only works from that workflow file.
 
 1. Bump the version in `package.json`, `jsr.json`, and the default in `android/gawa/build.gradle.kts` (`findProperty("publishVersion") ?: "…"`). CI checks that those strings match.
 2. Add a `## X.Y.Z` section to `CHANGELOG.md`. Do not put a date on that heading. `scripts/check-versions.ts` matches `## X.Y.Z` exactly.
@@ -16,7 +16,7 @@ What each consumer reads:
 
 | consumer              | what it uses                                                                                                                                                                                      |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| npm / pnpm / yarn     | the tag, and the committed `web/dist`                                                                                                                                                             |
+| npm / pnpm / yarn     | `@kt3k/gawa` on the npm registry, published from the tag. A git install reads the tag and the committed `web/dist`.                                                                               |
 | Deno                  | `jsr:@kt3k/gawa`, or `https://raw.githubusercontent.com/kt3k/gawa/vX.Y.Z/web/mod.ts`                                                                                                              |
 | Swift Package Manager | the tag on `https://github.com/kt3k/gawa`, product `Gawa`                                                                                                                                         |
 | JitPack               | the tag. `jitpack.yml` builds with JDK 17 and runs `:gawa:publishReleasePublicationToMavenLocal`, passing `-PpublishGroup` and `-PpublishVersion`. The artifact is `com.github.kt3k:gawa:vX.Y.Z`. |
