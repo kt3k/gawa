@@ -28,7 +28,7 @@ deno run -A schema/generate.ts && git diff --exit-code -- \
   examples/web/src/methods.ts \
   examples/ios/Sources/ExampleTypes.swift \
   examples/android/src/main/kotlin/io/github/kt3k/gawa/example/ExampleTypes.kt
-cd examples/web && deno check src/main.ts && ./build.sh
+cd examples/web && deno check src/main.ts && deno task build
 ```
 
 `web/mod_test.ts`, `web/protocol_test.ts`, `web/mock_test.ts`, and
@@ -58,9 +58,9 @@ every pull request targeting `main` (`.github/workflows/ci.yml`). The check
 names GitHub reports, and the ones the `main` ruleset requires, are `web`,
 `ios`, `android`, and `android-e2e`:
 
-- iOS: `examples/web/build.sh`, then `swift test`, an iOS library build, and
+- iOS: the `build` task in `examples/web`, then `swift test`, an iOS library build, and
   an XcodeGen build of `examples/ios`.
-- Android: `examples/web/build.sh`, then `:gawa:testDebugUnitTest`,
+- Android: the `build` task in `examples/web`, then `:gawa:testDebugUnitTest`,
   `:gawa:assembleRelease`, a Maven local publish, `:example:assembleDebug`,
   and `:example:connectedDebugAndroidTest` on an emulator.
 

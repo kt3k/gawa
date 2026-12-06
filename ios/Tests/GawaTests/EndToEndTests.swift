@@ -22,7 +22,7 @@
                 .appendingPathComponent("examples/web/www")
             guard FileManager.default.fileExists(atPath: root.appendingPathComponent("main.js").path)
             else {
-                throw XCTSkip("run examples/web/build.sh first")
+                throw XCTSkip("run `deno task build` in examples/web first")
             }
 
             let config = WKWebViewConfiguration()

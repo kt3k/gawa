@@ -1,5 +1,5 @@
 {
-  "name": "gawa",
+  "name": "@kt3k/gawa",
   "version": "0.1.1",
   "description": "A thin, typed bridge between a web page and the native iOS / Android app hosting it in a WebView",
   "license": "MIT",

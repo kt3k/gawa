@@ -52,8 +52,11 @@ export function landing(version: string, base: string): string {
       id: "npm",
       label: "npm",
       html: blocks([
-        { lang: "sh", code: `npm install github:kt3k/gawa#${tag}\n` },
-        { lang: "ts", code: `import { createBridge } from "gawa";\n` },
+        {
+          lang: "sh",
+          code: `npm install @kt3k/gawa@github:kt3k/gawa#${tag}\n`,
+        },
+        { lang: "ts", code: `import { createBridge } from "@kt3k/gawa";\n` },
       ]),
     },
     {
@@ -116,7 +119,7 @@ dependencies {
       label: "Web",
       html: blocks([{
         lang: "ts",
-        code: `import { createBridge } from "gawa";
+        code: `import { createBridge } from "@kt3k/gawa";
 
 // Describe what your app implements.
 type Methods = {

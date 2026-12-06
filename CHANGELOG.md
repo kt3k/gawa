@@ -7,6 +7,10 @@ allow those releases to break. See `docs/harness/principles.md`.
 
 ## Unreleased
 
+### Changed
+
+- The npm package is now named `@kt3k/gawa`, the same name as on JSR. The unscoped name `gawa` is taken on the npm registry. Install with `npm install @kt3k/gawa@github:kt3k/gawa#vX.Y.Z` and import from `"@kt3k/gawa"`. That command also installs older tags under the new name. A project that installed with `npm install github:kt3k/gawa#v0.1.1` keeps the dependency `gawa`, and moving it to a newer tag the same way changes the dependency to `@kt3k/gawa`, so its imports change too. To keep importing `"gawa"`, install with `npm install gawa@github:kt3k/gawa#vX.Y.Z`.
+
 ### Fixed
 
 - The iOS router ignores a request whose `gawa` or `id` is a JSON boolean. `JSONSerialization` boxes `true` as a number, so `as? Int` read it as `1` and the router answered. Android already ignored those messages. A fractional `id`, such as `1.5`, is ignored by the same check. `protocol/cases.json` covers a boolean `gawa`, a boolean `id`, and a fractional `id`.

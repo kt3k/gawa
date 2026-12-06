@@ -45,7 +45,7 @@ jobs:
           examples/web/src/methods.ts
           examples/ios/Sources/ExampleTypes.swift
           examples/android/src/main/kotlin/io/github/kt3k/gawa/example/ExampleTypes.kt
-      - run: deno check src/main.ts && ./build.sh
+      - run: deno check src/main.ts && deno task build
         working-directory: examples/web
 
   ios:
@@ -56,7 +56,7 @@ jobs:
         with:
           deno-version: v2.x
       - name: Build the example page
-        run: examples/web/build.sh
+        run: deno task --config examples/web/deno.json build
       - name: Test (macOS, incl. end-to-end in WKWebView)
         run: swift test
       - name: Build the library (iOS)
@@ -82,7 +82,7 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - name: Build the example page
-        run: examples/web/build.sh
+        run: deno task --config examples/web/deno.json build
       - name: Unit tests, library, publication, example app
         working-directory: android
         run: >-
@@ -106,7 +106,7 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - name: Build the example page
-        run: examples/web/build.sh
+        run: deno task --config examples/web/deno.json build
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

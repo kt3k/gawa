@@ -26,7 +26,7 @@ android {
     }
 }
 
-// examples/web/www → assets/www. Build the page first: examples/web/build.sh
+// examples/web/www → assets/www. Build the page first: `deno task build` in examples/web
 val copyExamplePage by tasks.registering(Copy::class) {
     from("../web/www")
     into(layout.buildDirectory.dir("generated/examplePage/www"))

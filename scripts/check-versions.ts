@@ -1,5 +1,6 @@
 /**
- * package.json, jsr.json, the Android default version, and (when a tag is
+ * package.json and jsr.json are both @kt3k/gawa. package.json, jsr.json, the
+ * Android default version, and (when a tag is
  * given) CHANGELOG.md all name the same version.
  *
  *   deno run -A scripts/check-versions.ts
@@ -9,8 +10,12 @@ const root = new URL("..", import.meta.url);
 const pkg = JSON.parse(
   await Deno.readTextFile(new URL("package.json", root)),
 ) as {
+  name?: string;
   version: string;
 };
+if (pkg.name !== "@kt3k/gawa") {
+  throw new Error(`package.json name ${pkg.name} != @kt3k/gawa`);
+}
 const jsr = JSON.parse(
   await Deno.readTextFile(new URL("jsr.json", root)),
 ) as {
