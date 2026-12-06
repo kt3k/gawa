@@ -31,6 +31,10 @@ on npm. A new `npm` job in `release.yml`, next to `jsr`, gets an OIDC token
 `scripts/check-workflow-permissions.ts` and `scripts/health.ts` passed. The
 workflow itself runs only on a release.
 
+The maintainer asked for 0.1.2. `package.json`, `jsr.json`, and the Android
+default are 0.1.2, `## Unreleased` became `## 0.1.2`, and the README install
+snippets name v0.1.2.
+
 ## 2026-11-30
 
 Both routers ignored an integer JSON number written as `1.0` or `1e2`.

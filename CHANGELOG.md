@@ -5,11 +5,13 @@ and this project treats its public API as compatible across `0.y.z` releases
 even though [Semantic Versioning](https://semver.org/spec/v2.0.0.html) would
 allow those releases to break. See `docs/harness/principles.md`.
 
-## Unreleased
+## 0.1.2
 
 ### Changed
 
 - The npm package is now named `@kt3k/gawa`, the same name as on JSR. The unscoped name `gawa` is taken on the npm registry. Install with `npm install @kt3k/gawa@github:kt3k/gawa#vX.Y.Z` and import from `"@kt3k/gawa"`. That command also installs older tags under the new name. A project that installed with `npm install github:kt3k/gawa#v0.1.1` keeps the dependency `gawa`, and moving it to a newer tag the same way changes the dependency to `@kt3k/gawa`, so its imports change too. To keep importing `"gawa"`, install with `npm install gawa@github:kt3k/gawa#vX.Y.Z`.
+- The release workflow publishes `@kt3k/gawa` to the npm registry with npm trusted publishing (GitHub OIDC). It no longer uses an `NPM_TOKEN` secret.
+- The npm build is `deno task build` in `web/` (or `npm run build` at the root), and the example page is `deno task build` in `examples/web/`. The `build.sh` scripts are gone.
 
 ### Fixed
 
