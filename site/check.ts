@@ -211,6 +211,9 @@ try {
     if (visible(body).includes('from "gawa"')) {
       fail(`unscoped package import "gawa" in ${page}`);
     }
+    if (/package name is gawa\b/.test(visible(body))) {
+      fail(`unscoped package name "gawa" in ${page}`);
+    }
     if (base !== "/") {
       const prefix = base.slice(0, -1);
       for (const match of body.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
@@ -231,7 +234,7 @@ try {
     "https://appassets.androidplatform.net/",
     "WKScriptMessageHandlerWithReply",
     "addWebMessageListener",
-    `npm install @kt3k/gawa@github:kt3k/gawa#v${version}`,
+    "npm install @kt3k/gawa",
     'from "@kt3k/gawa"',
     `https://raw.githubusercontent.com/kt3k/gawa/v${version}/web/mod.ts`,
     "jsr:@kt3k/gawa",
@@ -344,6 +347,7 @@ try {
       "Option 1. Make your own",
       "https://github.com/kt3k/gawa/blob/main/SPEC.md",
       "jsr:@kt3k/gawa",
+      "npm install @kt3k/gawa",
     ],
     "docs/why/": [
       "Make your own",

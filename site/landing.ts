@@ -54,7 +54,7 @@ export function landing(version: string, base: string): string {
       html: blocks([
         {
           lang: "sh",
-          code: `npm install @kt3k/gawa@github:kt3k/gawa#${tag}\n`,
+          code: "npm install @kt3k/gawa\n",
         },
         { lang: "ts", code: `import { createBridge } from "@kt3k/gawa";\n` },
       ]),
@@ -314,9 +314,9 @@ bridge.emit("back")
     ${promptBlock()}
     <p class="option-kicker">Option 2</p>
     <h3 class="option-title">Use the reference implementation</h3>
-    <p class="section-intro">These packages are the implementation in this repository. iOS, Android, and npm install from a git tag. Deno uses JSR.</p>
+    <p class="section-intro">These packages are the implementation in this repository. The web page client is <code>@kt3k/gawa</code> on npm and JSR. iOS and Android install from a git tag.</p>
     ${install}
-    <p class="caption">The npm package name is <code>gawa</code> (the committed <code>web/dist</code>). Swift Package Manager uses the <code>Gawa</code> product, iOS 15+ / macOS 12+. Android is minSdk 24, built by <a href="https://jitpack.io/#kt3k/gawa">JitPack</a> on first request.</p>
+    <p class="caption">The npm package <code>@kt3k/gawa</code> ships the compiled <code>web/dist</code>. Swift Package Manager uses the <code>Gawa</code> product, iOS 15+ / macOS 12+. Android is minSdk 24, built by <a href="https://jitpack.io/#kt3k/gawa">JitPack</a> on first request.</p>
   </section>
 
   <section id="example">

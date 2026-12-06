@@ -28,21 +28,23 @@ Conformance is [`protocol/cases.json`](https://github.com/kt3k/gawa/blob/main/pr
 
 ### Option 2. Use the reference implementation
 
-These packages are the implementation in this repository. iOS, Android, and npm install from a git tag. Deno uses JSR.
+These packages are the implementation in this repository. The web page client is `@kt3k/gawa` on npm and JSR. iOS and Android install from a git tag.
 
 ### Web (npm / pnpm / yarn)
 
-The compiled `web/dist` is committed, so the package installs from git.
+Install `@kt3k/gawa` from the npm registry. It ships the compiled `web/dist` (`mod.js` and `mod.d.ts`).
 
 ```sh
-npm install @kt3k/gawa@github:kt3k/gawa#{{tag}}
+npm install @kt3k/gawa
 ```
+
+`pnpm add @kt3k/gawa` and `yarn add @kt3k/gawa` work the same way.
 
 ```ts
 import { createBridge } from "@kt3k/gawa";
 ```
 
-The package name is `gawa`.
+To install straight from a git tag instead, name the package in the command: `npm install @kt3k/gawa@github:kt3k/gawa#{{tag}}`. The compiled `web/dist` is committed, so the tag works without a build step.
 
 ### Web (Deno)
 

@@ -40,14 +40,18 @@ https://github.com/kt3k/gawa/blob/main/protocol/cases.json
 ## Option 2. Use the reference implementation
 
 The packages in this repository are one implementation of the spec. Use them
-when you want that code instead of writing your own. iOS, Android, and the
-npm package install from a git tag. Deno can use JSR.
+when you want that code instead of writing your own. The web page client is
+`@kt3k/gawa` on npm and JSR. iOS and Android install from a git tag.
 
-**Web** (npm / pnpm / yarn): the compiled `web/dist` is committed.
+**Web** (npm / pnpm / yarn): install `@kt3k/gawa` from the npm registry. It
+ships the compiled `web/dist`.
 
 ```sh
-npm install @kt3k/gawa@github:kt3k/gawa#v0.1.2
+npm install @kt3k/gawa
 ```
+
+To install from a git tag instead:
+`npm install @kt3k/gawa@github:kt3k/gawa#v0.1.2`.
 
 ```ts
 import { createBridge } from "@kt3k/gawa";
