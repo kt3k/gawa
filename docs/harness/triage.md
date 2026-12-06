@@ -58,7 +58,7 @@ in the README and in `site/content/releasing.md`:
 5. The maintainer cuts the release from `main`: Actions, workflow `release`,
    Run workflow. Leave the version empty to use `package.json`, or type
    `X.Y.Z`. The workflow tags `vX.Y.Z` and opens the GitHub Release from
-   that changelog section. `npm publish` runs only when `NPM_TOKEN` is set.
+   that changelog section, then publishes to npm and JSR with GitHub OIDC.
    Pushing the tag by hand still runs those publish steps.
 
 Do not run that workflow, push a tag, or create a GitHub Release unless the

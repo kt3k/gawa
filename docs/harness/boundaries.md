@@ -16,8 +16,9 @@ Do not push a tag, run the `release` or `jsr` workflow, create a GitHub
 Release, or publish to npm or JSR unless the maintainer asked for that
 version. The maintainer cuts a release from `main` with Actions, workflow
 `release`, Run workflow. The `jsr` workflow publishes an existing tag only.
-The workflow uses `GITHUB_TOKEN` for the tag and the GitHub Release, and
-`NPM_TOKEN` for npm. Do not read, print, or invent either value.
+The workflow uses `GITHUB_TOKEN` for the tag and the GitHub Release. npm and
+JSR publish with GitHub OIDC (npm trusted publishing for `release.yml`), so
+there is no publish token. Do not read, print, or invent a token value.
 
 ## Security
 

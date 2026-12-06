@@ -1,16 +1,12 @@
 name: Publish release
 description: >
-  Create the GitHub Release from the CHANGELOG section and publish to npm
-  when NPM_TOKEN is set. The tag must already exist.
+  Create the GitHub Release from the CHANGELOG section. The tag must
+  already exist. npm and JSR publish in their own jobs in release.yml.
 
 inputs:
   tag:
     description: Tag name, including the leading v.
     required: true
-  npm-token:
-    description: npm token. Empty skips npm publish.
-    required: false
-    default: ""
 
 runs:
   using: composite
@@ -36,19 +32,3 @@ runs:
           --title "${{ inputs.tag }}" \
           --notes-file notes.md \
           --verify-tag
-
-    - uses: actions/setup-node@v7
-      with:
-        node-version: 22
-        registry-url: https://registry.npmjs.org
-
-    - name: Publish to npm
-      shell: bash
-      env:
-        NODE_AUTH_TOKEN: ${{ inputs.npm-token }}
-      run: |
-        if [ -z "${NODE_AUTH_TOKEN}" ]; then
-          echo "NPM_TOKEN is not set; skipping npm publish"
-          exit 0
-        fi
-        npm publish --access public
