@@ -1,8 +1,8 @@
 # Cut a release from main, or finish one an admin started by pushing a tag.
 # A tag pushed with GITHUB_TOKEN does not start this workflow again, so the
 # dispatch path creates the tag and the GitHub Release in the same run.
-# npm publish runs only when the NPM_TOKEN secret is set.
-# JSR publish uses GitHub OIDC and does not use a token.
+# npm and JSR publish with GitHub OIDC and use no token. npm trusts this
+# workflow file (release.yml) as a trusted publisher for @kt3k/gawa.
 # Deno, Swift Package Manager, and JitPack install from the tag itself.
 
 name: release
@@ -34,7 +34,6 @@ jobs:
       - uses: ./.github/actions/publish-release
         with:
           tag: ${{ github.ref_name }}
-          npm-token: ${{ secrets.NPM_TOKEN }}
 
   # Actions tab, Run workflow, branch main.
   dispatch:
@@ -43,6 +42,8 @@ jobs:
     permissions:
       contents: write
       checks: read
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -116,7 +117,6 @@ jobs:
       - uses: ./.github/actions/publish-release
         with:
           tag: ${{ steps.version.outputs.tag }}
-          npm-token: ${{ secrets.NPM_TOKEN }}
 
   # A tag pushed with GITHUB_TOKEN does not start another workflow, so JSR
   # publishes in this run. The job only reads the repo and asks for an OIDC token.
@@ -140,3 +140,42 @@ jobs:
           deno-version: v2.x
       - name: Publish to JSR
         run: deno publish
+
+  # npm trusted publishing: npm exchanges the OIDC token for a short-lived
+  # publish credential and adds provenance. The job only reads the repo.
+  npm:
+    needs: [release, dispatch]
+    if: >-
+      always() &&
+      (needs.release.result == 'success' || needs.dispatch.result == 'success') &&
+      needs.release.result != 'failure' &&
+      needs.dispatch.result != 'failure' &&
+      needs.release.result != 'cancelled' &&
+      needs.dispatch.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TAG: ${{ needs.dispatch.outputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ env.TAG }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later.
+      - name: Update npm
+        run: npm install -g "npm@>=11.5.1"
+      - name: package.json matches the tag
+        shell: bash
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "v${version}" != "${TAG}" ]; then
+            echo "::error::package.json ${version} does not match ${TAG}."
+            exit 1
+          fi
+      - name: Publish to npm
+        run: npm publish --access public

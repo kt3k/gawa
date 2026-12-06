@@ -22,6 +22,15 @@ an unscoped `from "gawa"` import. Docs install with
 v0.1.1, whose package.json still says `gawa`, and it installed and imported as
 `@kt3k/gawa`. `deno run -A scripts/health.ts` passed.
 
+The npm publish moved off `NPM_TOKEN` to npm trusted publishing. The
+maintainer registered `release.yml` as the trusted publisher of `@kt3k/gawa`
+on npm. A new `npm` job in `release.yml`, next to `jsr`, gets an OIDC token
+(`id-token: write`), checks out the tag, updates npm to 11.5.1 or later, checks
+`package.json` against the tag, and runs `npm publish`. The composite action
+`publish-release` now only creates the GitHub Release.
+`scripts/check-workflow-permissions.ts` and `scripts/health.ts` passed. The
+workflow itself runs only on a release.
+
 ## 2026-11-30
 
 Both routers ignored an integer JSON number written as `1.0` or `1e2`.

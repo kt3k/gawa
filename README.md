@@ -238,8 +238,8 @@ own client.
 5. Cut the release from `main`: Actions, workflow `release`, Run workflow.
    Leave the version input empty to use `package.json`, or type `X.Y.Z`.
    The workflow tags `vX.Y.Z`, opens the GitHub Release from that changelog
-   section, publishes to JSR (`@kt3k/gawa`), and publishes to npm when
-   `NPM_TOKEN` is set. Deno, Swift Package Manager, and JitPack install from
+   section, and publishes `@kt3k/gawa` to JSR and to npm. Both use GitHub
+   OIDC: npm trusts `release.yml` as a trusted publisher. Deno, Swift Package Manager, and JitPack install from
    the tag. Pushing the tag by hand still runs the same publish steps. To
    publish an existing tag to JSR only, run the `jsr` workflow on `main`.
 
