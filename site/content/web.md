@@ -1,6 +1,6 @@
 # Web
 
-The page side is one module, [`web/mod.ts`](https://github.com/kt3k/gawa/blob/main/web/mod.ts). npm installs the compiled `web/dist` (`mod.js` and `mod.d.ts`). Deno installs `jsr:@kt3k/gawa`, or imports the TypeScript source by URL. The npm package name is `gawa`.
+The page side is one module, [`web/mod.ts`](https://github.com/kt3k/gawa/blob/main/web/mod.ts). npm installs the compiled `web/dist` (`mod.js` and `mod.d.ts`). Deno installs `jsr:@kt3k/gawa`, or imports the TypeScript source by URL. The npm package name is `@kt3k/gawa`, the same as on JSR.
 
 ```ts
 import { createBridge, GawaError, PROTOCOL } from "jsr:@kt3k/gawa";
@@ -133,7 +133,7 @@ In a normal browser there is no host: `available` is false, `platform` is null, 
 `installMock` puts a fake iOS or Android host on a global, so the page can be developed in a browser. Call it before `createBridge` on that global. The bridge looks for the host when it is created.
 
 ```ts
-import { createBridge, installMock } from "gawa";
+import { createBridge, installMock } from "@kt3k/gawa";
 
 const mock = installMock({
   handlers: {

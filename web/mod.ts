@@ -3,7 +3,7 @@
  * hosts it in a WebView.
  *
  * ```ts
- * import { createBridge } from "gawa";
+ * import { createBridge } from "@kt3k/gawa";
  *
  * type Methods = {
  *   "kv.get": (p: { key: string }) => string | null;
@@ -366,7 +366,7 @@ export interface MockNative {
  * looks for the host when it is created.
  *
  * ```ts
- * import { createBridge, installMock } from "gawa";
+ * import { createBridge, installMock } from "@kt3k/gawa";
  *
  * const mock = installMock({
  *   handlers: {

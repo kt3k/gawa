@@ -1,5 +1,5 @@
 # XcodeGen spec: `xcodegen generate` creates GawaExample.xcodeproj.
-# Build examples/web first (examples/web/build.sh).
+# Build examples/web first (`deno task build` in examples/web).
 name: GawaExample
 options:
   bundleIdPrefix: io.github.kt3k.gawa

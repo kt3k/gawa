@@ -7,7 +7,7 @@ app bundle and talking to the app through gawa. The page runs a small self-test
 First build the page script (requires [Deno](https://deno.com)):
 
 ```sh
-examples/web/build.sh   # → examples/web/www/main.js
+cd examples/web && deno task build   # → examples/web/www/main.js
 ```
 
 ## iOS

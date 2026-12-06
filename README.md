@@ -46,11 +46,11 @@ npm package install from a git tag. Deno can use JSR.
 **Web** (npm / pnpm / yarn): the compiled `web/dist` is committed.
 
 ```sh
-npm install github:kt3k/gawa#v0.1.1
+npm install @kt3k/gawa@github:kt3k/gawa#v0.1.1
 ```
 
 ```ts
-import { createBridge } from "gawa";
+import { createBridge } from "@kt3k/gawa";
 ```
 
 **Web** (Deno): add the JSR package `@kt3k/gawa`.
@@ -112,7 +112,7 @@ structs (emitted once, including result types), and payload-less events
 Build the page first (requires [Deno](https://deno.com)):
 
 ```sh
-examples/web/build.sh   # → examples/web/www/main.js
+cd examples/web && deno task build   # → examples/web/www/main.js
 ```
 
 iOS uses [XcodeGen](https://github.com/yonaskolb/XcodeGen):
@@ -134,7 +134,7 @@ cd android
 ## Web
 
 ```ts
-import { createBridge, GawaError } from "gawa";
+import { createBridge, GawaError } from "@kt3k/gawa";
 
 // Describe what your app implements.
 type Methods = {
@@ -160,7 +160,7 @@ In a browser with no app, `installMock` stands in for the native host. Call it
 before `createBridge`:
 
 ```ts
-import { createBridge, installMock } from "gawa";
+import { createBridge, installMock } from "@kt3k/gawa";
 
 installMock({ handlers: { "app.version": () => "1.0" } });
 const bridge = createBridge<Methods, Events>();

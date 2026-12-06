@@ -207,9 +207,9 @@ try {
     if (body.includes("{{version}}") || body.includes("{{tag}}")) {
       fail(`unfilled version token in ${page}`);
     }
-    // npm is the unscoped package `gawa`. `jsr:@kt3k/gawa` is the Deno package.
-    if (body.replaceAll("jsr:@kt3k/gawa", "").includes("@kt3k/gawa")) {
-      fail(`package import @kt3k/gawa in ${page}`);
+    // npm and JSR both use `@kt3k/gawa`. The unscoped name `gawa` is not ours.
+    if (visible(body).includes('from "gawa"')) {
+      fail(`unscoped package import "gawa" in ${page}`);
     }
     if (base !== "/") {
       const prefix = base.slice(0, -1);
@@ -231,8 +231,8 @@ try {
     "https://appassets.androidplatform.net/",
     "WKScriptMessageHandlerWithReply",
     "addWebMessageListener",
-    `npm install github:kt3k/gawa#v${version}`,
-    'from "gawa"',
+    `npm install @kt3k/gawa@github:kt3k/gawa#v${version}`,
+    'from "@kt3k/gawa"',
     `https://raw.githubusercontent.com/kt3k/gawa/v${version}/web/mod.ts`,
     "jsr:@kt3k/gawa",
     "deno add jsr:@kt3k/gawa",
@@ -338,7 +338,7 @@ try {
       "minSdk 24",
     ],
     "docs/getting-started/": [
-      "examples/web/build.sh",
+      "deno task build",
       "xcodegen",
       "connectedDebugAndroidTest",
       "Option 1. Make your own",

@@ -35,11 +35,11 @@ These packages are the implementation in this repository. iOS, Android, and npm 
 The compiled `web/dist` is committed, so the package installs from git.
 
 ```sh
-npm install github:kt3k/gawa#{{tag}}
+npm install @kt3k/gawa@github:kt3k/gawa#{{tag}}
 ```
 
 ```ts
-import { createBridge } from "gawa";
+import { createBridge } from "@kt3k/gawa";
 ```
 
 The package name is `gawa`.
@@ -130,7 +130,7 @@ The [quick example](/#example) on the home page is the same shape on all three s
 Build the page script first (requires [Deno](https://deno.com)):
 
 ```sh
-examples/web/build.sh   # → examples/web/www/main.js
+cd examples/web && deno task build   # → examples/web/www/main.js
 ```
 
 iOS uses [XcodeGen](https://github.com/yonaskolb/XcodeGen):

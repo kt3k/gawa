@@ -10,7 +10,7 @@ Deno, Swift Package Manager, and JitPack install from a git tag. npm can install
 
 To publish a tag that already exists (for example `v0.1.0`) to JSR without cutting another release, open Actions, choose the `jsr` workflow, and run it on `main`. Leave the version empty to use `package.json`. It refuses to run unless the tag is already there.
 
-The `build` task in `web/deno.json` compiles `web/mod.ts` to `web/dist/mod.js` and `web/dist/mod.d.ts` with `tsc` (`--target es2020`), run via Deno. `package.json` lists those files in `files` and points `exports` at them, which is why `npm install github:kt3k/gawa#vX.Y.Z` works from the tag.
+The `build` task in `web/deno.json` compiles `web/mod.ts` to `web/dist/mod.js` and `web/dist/mod.d.ts` with `tsc` (`--target es2020`), run via Deno. `package.json` lists those files in `files` and points `exports` at them, which is why `npm install @kt3k/gawa@github:kt3k/gawa#vX.Y.Z` works from the tag. The package name is `@kt3k/gawa`. Name it in the install command: tags up to v0.1.1 carry the old unscoped name `gawa`, and the explicit name makes those tags install as `@kt3k/gawa` too.
 
 What each consumer reads:
 

@@ -105,7 +105,13 @@ await run("schema diff", [
 ]);
 await run(
   "example page",
-  ["bash", "-lc", `${JSON.stringify(deno)} check src/main.ts && ./build.sh`],
+  [
+    "bash",
+    "-lc",
+    `${JSON.stringify(deno)} check src/main.ts && ${
+      JSON.stringify(deno)
+    } task build`,
+  ],
   `${root}/examples/web`,
 );
 await run("site fmt", [deno, "fmt", "--check"], `${root}/site`);

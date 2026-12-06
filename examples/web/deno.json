@@ -1,4 +1,10 @@
 {
+  "tasks": {
+    "build": {
+      "description": "Bundle src/main.ts into www/main.js for the example apps.",
+      "command": "deno bundle --platform=browser -o www/main.js src/main.ts"
+    }
+  },
   "compilerOptions": {
     "lib": ["dom", "dom.iterable", "esnext"]
   }

@@ -9,9 +9,18 @@ Short notes from maintenance passes. User-visible changes also go in
 `web/deno.json` (`deno task build` in `web/`), with the same `tsc` flags, and
 the root `package.json` has `npm run build`, which runs that task. CI, the
 health script, the README, the harness docs, and the site point at the task.
-`examples/web/build.sh` is unchanged. Both `deno task build` and
+`examples/web/build.sh` was left for a second change. Both `deno task build` and
 `npm run build` left `web/dist` byte-identical, and
 `deno run -A scripts/health.ts` passed.
+
+`examples/web/build.sh` is gone as well. The example page is built by the
+`build` task in `examples/web/deno.json`. The npm package is renamed from
+`gawa` to `@kt3k/gawa`, because the unscoped name is taken on npm.
+`scripts/check-versions.ts` checks the name, and `site/check.ts` now fails on
+an unscoped `from "gawa"` import. Docs install with
+`npm install @kt3k/gawa@github:kt3k/gawa#vX.Y.Z`. That form was tried against
+v0.1.1, whose package.json still says `gawa`, and it installed and imported as
+`@kt3k/gawa`. `deno run -A scripts/health.ts` passed.
 
 ## 2026-11-30
 
