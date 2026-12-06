@@ -35,6 +35,11 @@ The maintainer asked for 0.1.2. `package.json`, `jsr.json`, and the Android
 default are 0.1.2, `## Unreleased` became `## 0.1.2`, and the README install
 snippets name v0.1.2.
 
+`gradle/actions/setup-gradle` is v6 with `cache-provider: basic`, the MIT
+cache provider over `actions/cache`. v6's default provider is the proprietary
+`gradle-actions-caching` under Gradle's Terms of Use; the maintainer chose
+not to use it. Dependabot PR #11 (v4 to v6 with the default) is closed.
+
 ## 2026-11-30
 
 Both routers ignored an integer JSON number written as `1.0` or `1e2`.

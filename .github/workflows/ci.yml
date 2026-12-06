@@ -80,7 +80,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
+      # basic: the MIT-licensed cache provider (actions/cache). The default
+      # in v6 is a proprietary component under Gradle's Terms of Use.
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
       - name: Build the example page
         run: deno task --config examples/web/deno.json build
       - name: Unit tests, library, publication, example app
@@ -104,7 +108,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
+      # basic: the MIT-licensed cache provider (actions/cache). The default
+      # in v6 is a proprietary component under Gradle's Terms of Use.
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
       - name: Build the example page
         run: deno task --config examples/web/deno.json build
       - name: Enable KVM
