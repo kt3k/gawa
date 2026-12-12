@@ -2,6 +2,8 @@
 
 Swift Package Manager. Platforms: iOS 15+ / macOS 12+. Sources: [`ios/Sources/Gawa`](https://github.com/kt3k/gawa/tree/main/ios/Sources/Gawa).
 
+In your app's `Package.swift`:
+
 ```swift
 .package(url: "https://github.com/kt3k/gawa", from: "{{version}}")
 ```

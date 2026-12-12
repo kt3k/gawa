@@ -74,7 +74,8 @@ import { createBridge } from "https://raw.githubusercontent.com/kt3k/gawa/v0.1.2
 ```
 
 **iOS** (Swift Package Manager, iOS 15+ / macOS 12+): add
-`https://github.com/kt3k/gawa` and use the `Gawa` product.
+`https://github.com/kt3k/gawa` and use the `Gawa` product. In your app's
+`Package.swift`:
 
 ```swift
 .package(url: "https://github.com/kt3k/gawa", from: "0.1.2")

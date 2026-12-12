@@ -80,7 +80,8 @@ export function landing(version: string, base: string): string {
       label: "iOS",
       html: blocks([{
         lang: "swift",
-        code: `.package(url: "https://github.com/kt3k/gawa", from: "${version}")
+        code: `// In your app's Package.swift:
+.package(url: "https://github.com/kt3k/gawa", from: "${version}")
 
 // In the app target, depend on the Gawa product.
 // The package identity is the repository name.
