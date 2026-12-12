@@ -44,6 +44,15 @@ need a fact only the maintainer knows. Do not invent it.
 - Keep `protocol/cases.json` covering every new error code or envelope rule.
 - Watch dependency age (CHAOSS libyears) once a dependency bot exists for
   more than Actions. There is no scanner in CI today.
+- **iOS install steps for app developers.** README, `site/content/ios.md`,
+  and the iOS tab in `site/landing.ts` show only the `Package.swift` lines.
+  Most consumers are app developers who keep an Xcode project and never
+  edit a `Package.swift`. Lead with the Xcode steps (File > Add Package
+  Dependencies…, URL `https://github.com/kt3k/gawa`, Up to Next Major, add
+  `Gawa` to the app target), then keep the `Package.swift` lines as "Or in
+  `Package.swift`:". The landing tab has room for one code block, so add a
+  single Xcode line there. Skip an XcodeGen example: its users can read the
+  `Package.swift` lines.
 - Static analysis beyond `deno lint` is a Badge suggestion, not a current
   gap that blocks use. Swift and Kotlin already build with warnings visible
   in CI.
