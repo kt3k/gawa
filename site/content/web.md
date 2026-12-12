@@ -93,7 +93,7 @@ on<K extends keyof E & string>(
 
 ```ts
 const off = bridge.on("back", () => {
-  // Close this page's own UI.
+  // The app's back button was pressed: close a dialog the page has open.
 });
 off();
 ```
