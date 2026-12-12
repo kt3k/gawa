@@ -134,7 +134,7 @@ const bridge = createBridge<Methods, Events>();
 if (bridge.available) {
   const lang = await bridge.call("kv.get", { key: "lang" }); // string | null
   bridge.on("back", () => {
-    // Close this page's own UI.
+    // The app's back button was pressed: close a dialog the page has open.
   });
 } else {
   // In a normal browser: fall back to web APIs.
