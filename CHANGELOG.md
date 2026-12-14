@@ -5,6 +5,12 @@ and this project treats its public API as compatible across `0.y.z` releases
 even though [Semantic Versioning](https://semver.org/spec/v2.0.0.html) would
 allow those releases to break. See `docs/harness/principles.md`.
 
+## Unreleased
+
+### Changed
+
+- iOS install instructions lead with Xcode: File > Add Package Dependencies…, `https://github.com/kt3k/gawa`, Up to Next Major, and add `Gawa` to the app target. The `Package.swift` dependency lines stay as the alternative.
+
 ## 0.1.2
 
 ### Changed

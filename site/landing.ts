@@ -80,7 +80,9 @@ export function landing(version: string, base: string): string {
       label: "iOS",
       html: blocks([{
         lang: "swift",
-        code: `// In your app's Package.swift:
+        code:
+          `// Xcode: File > Add Package Dependencies…, https://github.com/kt3k/gawa, Up to Next Major, add Gawa to the app target.
+// Or in Package.swift:
 .package(url: "https://github.com/kt3k/gawa", from: "${version}")
 
 // In the app target, depend on the Gawa product.
