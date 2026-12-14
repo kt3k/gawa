@@ -3,6 +3,26 @@
 Short notes from maintenance passes. User-visible changes also go in
 `CHANGELOG.md` under `## Unreleased`. Newest first.
 
+## 2026-12-14
+
+iOS install docs now lead with the Xcode steps: File > Add Package
+Dependencies…, `https://github.com/kt3k/gawa`, Up to Next Major, and add
+`Gawa` to the app target. README, `site/content/ios.md`,
+`site/content/getting-started.md`, and the iOS install tab in
+`site/landing.ts` keep the `Package.swift` lines as the alternative. The
+landing tab stays one code block, with a single Xcode comment line. No
+XcodeGen install example. `site/check.ts` requires the phrase
+`Add Package Dependencies` on the home page, the iOS page, and Getting
+Started. `deno run -A scripts/health.ts` passed before and after the edit.
+iOS and Android were not run locally.
+
+Left open: no open issues or Dependabot pull requests. CI on `main` was
+green (`web`, `ios`, `android`, `android-e2e`, and the Pages deploy) on
+`7d6f1fc`. The backlog items that need a contact, a repository setting, or
+a maintainer decision (security contact, code of conduct, private
+vulnerability reporting, signed releases, and dependency bots beyond GitHub
+Actions) are unchanged.
+
 ## 2026-12-06
 
 `web/build.sh` is gone. The npm build is now the `build` task in

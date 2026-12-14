@@ -66,7 +66,9 @@ import { createBridge } from "https://raw.githubusercontent.com/kt3k/gawa/{{tag}
 
 ### iOS
 
-Swift Package Manager, iOS 15+ / macOS 12+. Add `https://github.com/kt3k/gawa` and depend on the `Gawa` product.
+Swift Package Manager, iOS 15+ / macOS 12+. In Xcode, choose File > Add Package Dependencies…, enter `https://github.com/kt3k/gawa`, choose Up to Next Major, and add the `Gawa` product to the app target.
+
+Or in `Package.swift`:
 
 ```swift
 .package(url: "https://github.com/kt3k/gawa", from: "{{version}}")

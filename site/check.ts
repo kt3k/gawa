@@ -240,6 +240,7 @@ try {
     "jsr:@kt3k/gawa",
     "deno add jsr:@kt3k/gawa",
     `.package(url: "https://github.com/kt3k/gawa", from: "${version}")`,
+    "Add Package Dependencies",
     `com.github.kt3k:gawa:v${version}`,
     'maven("https://jitpack.io")',
     '.product(name: "Gawa", package: "gawa")',
@@ -333,6 +334,7 @@ try {
       "GawaSchemeHandler",
       "spaFallback",
       "allowSubframes",
+      "Add Package Dependencies",
     ],
     "docs/android/": [
       'id="gawabridge"',
@@ -343,6 +345,7 @@ try {
     "docs/getting-started/": [
       "deno task build",
       "xcodegen",
+      "Add Package Dependencies",
       "connectedDebugAndroidTest",
       "Option 1. Make your own",
       "https://github.com/kt3k/gawa/blob/main/SPEC.md",
