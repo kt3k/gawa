@@ -135,20 +135,29 @@ public final class GawaRouter {
 
     // MARK: - JSON helpers
 
-    /// A JSON integer. `JSONSerialization` boxes booleans as `NSNumber`, and
-    /// `as? Int` would read `true` as `1`. The same cast fails when an
+    /// A JSON integer that fits in a signed 32-bit value, matching the
+    /// Android profile. `JSONSerialization` boxes booleans as `NSNumber`,
+    /// and `as? Int` would read `true` as `1`. The same cast fails when an
     /// integral value was stored as a double (`1.0`, `1e2`), so that path
-    /// uses the numeric value after rejecting a fraction.
+    /// uses the numeric value after rejecting a fraction. `Int` is 64-bit
+    /// on the platforms this package supports, so a value such as
+    /// `2147483648` would otherwise be accepted here and ignored on Android.
     private static func jsonInt(_ value: Any?) -> Int? {
         guard let number = value as? NSNumber else { return nil }
         if CFGetTypeID(number as CFTypeRef) == CFBooleanGetTypeID() { return nil }
-        if let exact = value as? Int { return exact }
-        let double = number.doubleValue
-        if !double.isFinite || double != double.rounded(.towardZero) { return nil }
-        // `Int.max` is not exactly representable as `Double`. Stay below it
-        // so `Int(double)` cannot trap.
-        if double < Double(Int.min) || double >= Double(Int.max) { return nil }
-        return Int(double)
+        let intValue: Int
+        if let exact = value as? Int {
+            intValue = exact
+        } else {
+            let double = number.doubleValue
+            if !double.isFinite || double != double.rounded(.towardZero) { return nil }
+            // `Int.max` is not exactly representable as `Double`. Stay below it
+            // so `Int(double)` cannot trap.
+            if double < Double(Int.min) || double >= Double(Int.max) { return nil }
+            intValue = Int(double)
+        }
+        if intValue < Int(Int32.min) || intValue > Int(Int32.max) { return nil }
+        return intValue
     }
 
     static func decode<P: Decodable>(_ type: P.Type, _ data: Data?) throws -> P {

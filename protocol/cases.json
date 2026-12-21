@@ -107,6 +107,16 @@
       "reply": null
     },
     {
+      "name": "id at signed 32-bit max is accepted",
+      "request": { "gawa": 1, "id": 2147483647, "method": "app.version" },
+      "reply": { "gawa": 1, "id": 2147483647, "result": "1.0" }
+    },
+    {
+      "name": "id outside signed 32-bit is ignored",
+      "raw": "{\"gawa\":1,\"id\":2147483648,\"method\":\"app.version\"}",
+      "reply": null
+    },
+    {
       "name": "message without gawa is ignored",
       "request": { "id": 1, "method": "app.version" },
       "reply": null

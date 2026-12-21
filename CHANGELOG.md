@@ -11,6 +11,10 @@ allow those releases to break. See `docs/harness/principles.md`.
 
 - iOS install instructions lead with Xcode: File > Add Package Dependencies…, `https://github.com/kt3k/gawa`, Up to Next Major, and add `Gawa` to the app target. The `Package.swift` dependency lines stay as the alternative.
 
+### Fixed
+
+- The iOS router ignores a request whose `id` does not fit in a signed 32-bit integer. SPEC.md section 4 already required that range, and Android already ignored those messages. `protocol/cases.json` covers `id` `2147483647` and `2147483648`.
+
 ## 0.1.2
 
 ### Changed

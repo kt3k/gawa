@@ -3,6 +3,24 @@
 Short notes from maintenance passes. User-visible changes also go in
 `CHANGELOG.md` under `## Unreleased`. Newest first.
 
+## 2026-12-21
+
+The iOS router accepted a request `id` that did not fit in a signed 32-bit
+integer, because `jsonInt` used the platform `Int` (64-bit). SPEC.md section
+4 already required that range, and Android already ignored those messages.
+`GawaRouter.jsonInt` now rejects values outside `Int32`. `protocol/cases.json`
+covers `id` `2147483647` (accepted) and `2147483648` (ignored). The iOS docs
+name the same bound. `SPEC.md` already stated the rule, so it was not
+rewritten. `deno run -A scripts/health.ts` passed before and after the edit.
+iOS and Android were not run locally.
+
+Left open: no open issues or Dependabot pull requests. CI on `main` was
+green (`web`, `ios`, `android`, `android-e2e`, and the Pages deploy) on
+`def95e0`. The backlog items that need a contact, a repository setting, or
+a maintainer decision (security contact, code of conduct, private
+vulnerability reporting, signed releases, and dependency bots beyond GitHub
+Actions) are unchanged.
+
 ## 2026-12-14
 
 iOS install docs now lead with the Xcode steps: File > Add Package
