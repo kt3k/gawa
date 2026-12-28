@@ -3,6 +3,26 @@
 Short notes from maintenance passes. User-visible changes also go in
 `CHANGELOG.md` under `## Unreleased`. Newest first.
 
+## 2026-12-28
+
+`protocol/cases.json` now covers event payloads SPEC.md section 4.4 already
+required: `0`, `false`, and a string, next to JSON `null`. The page tests
+deliver those values. The iOS fixture runner had cast every event `data` to
+`String?` and only asserted JSON `null`, so a non-string payload was not
+checked. It now builds the envelope from the fixture value and compares
+`data`. Android already compared `data`. `SPEC.md` already stated the rule,
+so it was not rewritten. `deno run -A scripts/health.ts` passed before and
+after the edit. iOS and Android were not run locally.
+
+Left open: no open issues or Dependabot pull requests. CI on `main` was
+green (`web`, `ios`, `android`, `android-e2e`, and the Pages deploy) on
+`c541a33`. The backlog items that need a contact, a repository setting, or
+a maintainer decision (security contact, code of conduct, private
+vulnerability reporting, signed releases, and dependency bots beyond GitHub
+Actions) are unchanged. Native docs still do not name reserved
+`gawa.methods`; `scripts/health.ts` still does not run the web CI job's
+`deno publish --dry-run`.
+
 ## 2026-12-21
 
 The iOS router accepted a request `id` that did not fit in a signed 32-bit

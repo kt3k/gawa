@@ -49,14 +49,38 @@ final class ProtocolCasesTests: XCTestCase {
     func testEventEnvelopes() throws {
         let suite = try loadSuite()
         for event in suite.events {
-            let raw = try GawaRouter.eventEnvelope(event.event, event.data as String?)
+            let raw = try eventEnvelope(event.event, event.data)
             let actual = try jsonObject(raw) as! [String: Any]
             XCTAssertEqual(actual["gawa"] as? Int, 1, event.event)
             XCTAssertEqual(actual["event"] as? String, event.event)
-            if event.data == nil {
-                XCTAssertTrue(actual["data"] is NSNull, event.event)
-            }
+            XCTAssertEqual(
+                try canonical(actual["data"] ?? NSNull()),
+                try canonical(event.data ?? NSNull()),
+                event.event)
         }
+    }
+
+    /// Builds an event envelope from a fixture `data` value of any JSON type.
+    /// `JSONSerialization` boxes `false` as `NSNumber`, so a boolean is
+    /// distinguished the same way the router distinguishes a boolean `id`.
+    func eventEnvelope(_ event: String, _ data: Any?) throws -> String {
+        guard let data, !(data is NSNull) else {
+            return try GawaRouter.eventEnvelope(event, nil as String?)
+        }
+        if let text = data as? String {
+            return try GawaRouter.eventEnvelope(event, text)
+        }
+        if let number = data as? NSNumber {
+            if CFGetTypeID(number) == CFBooleanGetTypeID() {
+                return try GawaRouter.eventEnvelope(event, number.boolValue)
+            }
+            if let int = data as? Int {
+                return try GawaRouter.eventEnvelope(event, int)
+            }
+            return try GawaRouter.eventEnvelope(event, number.doubleValue)
+        }
+        XCTFail("unsupported event data for \(event)")
+        return ""
     }
 
     // MARK: - JSON
@@ -65,7 +89,7 @@ final class ProtocolCasesTests: XCTestCase {
         value == nil || value is NSNull
     }
 
-    func loadSuite() throws -> (native: [(name: String, raw: String?, request: Any?, reply: Any?)], events: [(event: String, data: String?)]) {
+    func loadSuite() throws -> (native: [(name: String, raw: String?, request: Any?, reply: Any?)], events: [(event: String, data: Any?)]) {
         var dir = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
         var file: URL?
         for _ in 0..<6 {
@@ -88,7 +112,7 @@ final class ProtocolCasesTests: XCTestCase {
             )
         }
         let events = (root["events"] as! [[String: Any]]).map { e in
-            (event: e["event"] as! String, data: e["data"] as? String)
+            (event: e["event"] as! String, data: e["data"])
         }
         return (native, events)
     }

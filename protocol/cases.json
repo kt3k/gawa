@@ -132,7 +132,10 @@
     }
   ],
   "events": [
-    { "event": "back", "data": null }
+    { "event": "back", "data": null },
+    { "event": "tick", "data": 0 },
+    { "event": "flag", "data": false },
+    { "event": "note", "data": "hi" }
   ],
   "page": {
     "unavailableMethod": "app.version",
