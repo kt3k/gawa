@@ -128,15 +128,10 @@ for (const platform of ["ios", "android"] as const) {
 
   Deno.test(`protocol fixtures: ${platform} delivers events`, async () => {
     const { g, emit } = fake(platform);
-    const bridge = createBridge<
-      { "app.version": () => string },
-      { back: null }
-    >({
-      global: g,
-    });
+    const bridge = createBridge({ global: g });
     for (const event of suite.events) {
       const got: unknown[] = [];
-      const off = bridge.on(event.event as "back", (data) => got.push(data));
+      const off = bridge.on(event.event, (data) => got.push(data));
       emit(event.event, event.data);
       await new Promise((r) => setTimeout(r, 0));
       off();
